@@ -17,10 +17,14 @@ export const SEED = 42;
 /** A real ATM id for the chosen city (every city has at least 25 ATMs). */
 export const atmId = (n: number, city: City = CITY) => `ATM-${city}-${String(n).padStart(3, '0')}`;
 
+/** Same rule as the app: on its own subdomain the playground runs at the root, elsewhere under /playground. */
+const HOST = new URL(process.env.BASE_URL ?? 'http://localhost:5173').hostname;
+const PG_BASE = /^playground(-dev)?\./.test(HOST) ? '' : '/playground';
+
 export const ROUTES = {
-  login: '/playground/vaultops/login',
-  command: '/playground/vaultops/command',
-  controlRoom: '/playground/vaultops/control-room',
+  login: `${PG_BASE}/vaultops/login`,
+  command: `${PG_BASE}/vaultops/command`,
+  controlRoom: `${PG_BASE}/vaultops/control-room`,
 } as const;
 
 export const FAULTS = {
