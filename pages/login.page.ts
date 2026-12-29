@@ -7,6 +7,12 @@ export class LoginPage extends BasePage {
 
   async expectLoaded() { await expect(this.page.getByRole('button', { name: 'Sign in' })).toBeVisible(); }
 
+  get username() { return this.page.getByLabel('Username'); }
+  get password() { return this.page.getByLabel('Password'); }
+  get submitButton() { return this.page.getByRole('button', { name: 'Sign in' }); }
+  get error() { return this.byId('vo-login-error'); }
+  async useDemoAccount(username: Username) { await this.page.getByRole('button', { name: `Use ${username}`, exact: true }).click(); }
+
   async login(username: Username, password = PASSWORD) {
     await this.goto();
     await this.page.getByLabel('Username').fill(username);

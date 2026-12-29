@@ -22,9 +22,13 @@ const HOST = new URL(process.env.BASE_URL ?? 'http://localhost:5173').hostname;
 const PG_BASE = /^playground(-dev)?\./.test(HOST) ? '' : '/playground';
 
 export const ROUTES = {
+  hub: PG_BASE || '/',
   login: `${PG_BASE}/vaultops/login`,
   command: `${PG_BASE}/vaultops/command`,
   controlRoom: `${PG_BASE}/vaultops/control-room`,
+  refill: `${PG_BASE}/vaultops/refill`,
+  security: `${PG_BASE}/vaultops/security`,
+  audit: `${PG_BASE}/vaultops/audit`,
 } as const;
 
 export const FAULTS = {
@@ -49,4 +53,20 @@ export const LANDING: Record<Username, RegExp> = {
   security: /\/vaultops\/security/,
   auditor: /\/vaultops\/audit/,
   test_simulator: /\/vaultops\/control-room/,
+};
+
+export type Area = 'command' | 'refill' | 'crew' | 'security' | 'audit' | 'scanner' | 'control-room' | 'inbox';
+
+const CREW_AREAS: Area[] = ['crew', 'audit', 'inbox'];
+/** Areas each demo user may open ("Access Matrix" sheet of the test case workbook). */
+export const ACCESS: Record<Username, Area[]> = {
+  noc: ['command', 'refill', 'security', 'audit', 'scanner', 'inbox'],
+  dispatcher: ['command', 'refill', 'audit', 'scanner', 'inbox'],
+  'crew.lead1': CREW_AREAS,
+  'crew.officer1': CREW_AREAS,
+  'crew.lead2': CREW_AREAS,
+  'crew.officer2': CREW_AREAS,
+  security: ['command', 'security', 'audit', 'inbox'],
+  auditor: ['command', 'refill', 'security', 'audit', 'scanner', 'inbox'],
+  test_simulator: ['command', 'refill', 'crew', 'security', 'audit', 'scanner', 'control-room', 'inbox'],
 };
