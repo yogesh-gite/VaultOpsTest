@@ -17,4 +17,7 @@ export class TestControlClient {
     return r.json();
   }
   injectFault(atmId: string, fault: string) { return this.post('faults', { atmId, fault, action: 'inject' }); }
+  clearFaults(atmId: string) { return this.post('faults/clear', { atmId }); }
+  setCash(atmId: string, percent: number) { return this.post(`atm/${atmId}/cash`, { percent }); }
+  state() { return this.get('state'); }
 }

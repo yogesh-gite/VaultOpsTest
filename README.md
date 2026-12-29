@@ -11,3 +11,9 @@ Control Room → Switch role to NOC → Command Center shows it.**
 
 Each test creates its own sandbox through the API (paused clock, seed 42) and deletes it afterwards.
 Selectors (`vo-*` test IDs) are taken from the playground's own reference suite in `dev/portfolio/playground-tests`.
+
+## Test cases
+Titles in `tests/api` and `tests/ui` start with the ID from the VaultOps test case workbook, so one case can be run alone:
+`npx playwright test -g TC-REF-008`
+
+Use the `signInAs` fixture to start signed in. Keep `loginAs` for tests about signing in: the server rate-limits logins.

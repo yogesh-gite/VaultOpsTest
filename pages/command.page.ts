@@ -18,6 +18,15 @@ export class CommandPage extends BasePage {
     await this.expectLoaded();
   }
 
+  get atmRows() { return this.byId('vo-command-atm-table').locator('tr[data-testid^=vo-command-atm-row-]'); }
+  get atmCount() { return this.byId('vo-command-count'); }
+  get vansPanel() { return this.byId('vo-command-vans'); }
+  van(id: string) { return this.byId(`vo-command-van-${id}`); }
+  kpi(id: 'online' | 'low' | 'tickets' | 'alarms') { return this.byId(`vo-command-kpi-${id}-value`); }
+  async filterByLocality(locality: string) { await this.byId('vo-command-filter-locality').selectOption(locality); }
+  async openAtmDetails(atm: string) { await this.atmDetailsLink(atm).click(); }
+  atmDetailsLink(atm: string) { return this.byId(`vo-command-atm-open-${atm}`); }
+
   atmRow(atm: string) { return this.byId(`vo-command-atm-row-${atm}`); }
   async expectAtmState(atm: string, state: string) { await expect(this.atmRow(atm)).toHaveAttribute('data-state', state); }
   async expectAtmNotState(atm: string, state: string) { await expect(this.atmRow(atm)).not.toHaveAttribute('data-state', state); }
